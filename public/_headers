@@ -2,7 +2,7 @@
 # A CSP ganha no build os hashes dos <script> inline que o Astro gerar
 # (integrations/security-headers.mjs) — não remover a integração do astro.config.mjs.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://data.aoe4world.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://data.aoe4world.com https://raw.githubusercontent.com; connect-src 'self' https://data.aoe4world.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
