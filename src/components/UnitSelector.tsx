@@ -34,12 +34,12 @@ export const UnitSelector = ({ units }: { units: UnitData[] }) => {
   const { civ, age, mode, units: activeUnits, setUnitProduction, toggleDoubleProduction, mongolEconomy } = useCalculatorStore();
   const isMongolVariant = civ === 'mo' || civ === 'gol';
 
-  // Mongol veterancy variants stay explicit: reaching an age does not research upgrades.
+  // Show only the highest-age variant per unit line; variants share cost and production buildings.
   const availableUnits = Object.values(
     units
       .filter(u => !u.classes?.includes('ship') && isTrainableUnit(u, civ, age, mongolEconomy))
       .reduce((acc, u) => {
-        const key = civ === 'mo' ? u.id : u.baseId;
+        const key = u.baseId;
         const existing = acc[key];
         if (!existing || u.age > existing.age) acc[key] = u;
         return acc;
@@ -67,7 +67,6 @@ export const UnitSelector = ({ units }: { units: UnitData[] }) => {
             ? 'Select the units you want to produce continuously. The panel will show how many villagers you need.'
             : 'Select units to check if your economy can sustain their production.'}
         </p>
-        {civ === 'mo' && <p className="text-xs text-slate-500 mt-1">Choose the actually researched unit variant. Reaching an age does not automatically research veterancy.</p>}
       </div>
 
       <div className="mb-8">
