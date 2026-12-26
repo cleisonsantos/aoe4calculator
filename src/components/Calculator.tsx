@@ -10,6 +10,7 @@ import { PassiveGenerationSelector } from './PassiveGenerationSelector';
 import { ModeToggle } from './ModeToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { TownCenterSelector } from './TownCenterSelector';
+import { MongolLandmarkSelector } from './MongolLandmarkSelector';
 import { isTrainableUnit } from '../utils/calculator';
 
 export const Calculator = () => {
@@ -114,12 +115,14 @@ export const Calculator = () => {
       </header>
 
       <CivSelector />
-      {removedUnits.length > 0 && <p role="status" className="text-sm text-amber-800 bg-amber-50 p-3 rounded">Unavailable selections removed: {removedUnits.join(', ')}. Choose an available unit; researched veterancy is not assumed.</p>}
+      {removedUnits.length > 0 && <p role="status" className="text-sm text-amber-800 bg-amber-50 p-3 rounded">Unavailable selections removed: {removedUnits.join(', ')}. Choose an available unit for the selected age.</p>}
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pb-2">
         <ModeToggle />
         <AgeSelector />
       </div>
+
+      <MongolLandmarkSelector />
 
       {mode === 'resource' ? (
         /* ── Resource Mode: Villagers → see what you can produce ── */
